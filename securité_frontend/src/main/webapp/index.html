@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<title>Secu Front</title>
+		<style>
+			form{
+				width:50%;
+				background-color : blueviolet;
+				padding : 50px;
+				border-radius : 50px;
+				margin-left : 50%;
+				transform : translateX(-50%);
+			}
+			input{
+				width: 100%;
+				height : 30px;
+				margin-bottom : 10px;
+			}
+		</style>
+		<script>
+		function validePrenom(){
+			let prenom = document.getElementById("prenom").value;
+			let regex = /^[A-Za-z '_éàèùûïîê-]+$/;
+			let message = document.getElementById("errprenom");
+			if(regex.test(prenom)){
+				message.innerHTML = "prenom correct";
+				return true;
+			}else{
+				message.innerHTML = "Erreur le prenom ne doit contenir que des lettres";
+				return false;
+			}
+		}
+		function valideNom(){
+			let nom = document.getElementById("nom").value;
+			let regex = /^[A-Za-z '_éàèùûïîê-]+$/;
+			let messageNom = document.getElementById("errnom");
+			if(regex.test(nom)){
+				messageNom.innerHTML = "nom correct";
+				return true;
+			}else{
+				messageNom.innerHTML = "Erreur le nom ne doit contenir que des lettres";
+				return false;
+			}
+		}
+		function valideMail(){
+			let mail2 = document.getElementById("mail").value;
+			let regexMail = /^[A-Za-z0-9]+@{1}[A-Za-z0-9]+\.{1}[A-Za-z]{2,}$/;
+			let messageMail = document.getElementById("errmail");
+			if(regexMail.test(mail2)){
+				messageMail.innerHTML = "Mail correct";
+				return true;
+			}else{
+				messageMail.innerHTML = "Mail incorrect";
+				return false;
+			}
+		}
+		function valideMdp(){
+			let mdp = document.getElementById("mdp").value;
+			let regexMdp = /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[@?!=$+#%-]).{12,}$/;
+			let messageMdp = document.getElementById("errmdp");
+			if(regexMdp.test(mdp)){
+				messageMdp.innerHTML = "Mot de passe correct";
+				return true;
+			}else{
+				messageMdp.innerHTML = "Mot de passe incorrect, doit contenir au moins 12 caractères <br> une majuscule <br> une miniscule <br> un chiffre <br> un caractere special parmi les suivants : @?!=$+#%-";
+				return false;
+			}
+		}
+		function verifyTel(){
+			let tel = document.getElementById("tel").value;
+			let regexTel = /^(?:(?:\+|00)33|0)\s*[1-9](?:[\s.-]?\d{2}){4}$/;
+			let messageTel = document.getElementById("errtel");
+			if(regexTel.test(tel)){
+				messageTel.innerHTML = "Numero de téléphone correct";
+				return true;
+			}else{
+				messageTel.innerHTML = "Numero de téléphone incorrect";
+				return false;
+			}
+		}
+		function verifyAdresse(){
+			let adresse = document.getElementById("adresse").value;
+			let regexAdresse = /^\d{1,4}\s?(bis|ter)?\s+[A-Za-zàâäéèêëîïôöùûüç' -]+,?\s\d{5}\s[A-Za-zàâäéèêëîïôöùûüç' -]+$/;
+			let messageAdresse = document.getElementById("erradresse");
+			if(regexAdresse.test(adresse)){
+				messageAdresse.innerHTML = "Adresse correct";
+				return true;
+			}else{
+				messageAdresse.innerHTML = "Adresse incorrect";
+				return false;
+			}
+		}
+		</script>
+	</head>
+	<body>
+		<h1>Sécurité frontend</h1>
+		<form method='POST' action= 'vue.jsp' onsubmit="validePrenom(); valideNom(); valideMail(); valideMdp(); verifyTel(); verifyAdresse()">
+			<label for="prenom">Prenom</label>
+			<input type="text" id="prenom" name="prenom" placeholder="John" required pattern="^[A-Za-z '_éàèùûïîê-]+$">
+			<br><span style ="color: red; background-color:white" id="errprenom"></span><br>
+			<label for="nom">Nom</label>
+			<input type="text" id="nom" name="nom" placeholder="Doe" required pattern="^[A-Za-z '_éàèùûïîê-]+$">
+			<br><span style ="color: red; background-color:white" id="errnom"></span><br>
+			<label for="mail">Mail</label>
+			<input type="email" id="mail" name= "mail" placeholder="john@gamil.com" required pattern="^[A-Za-z0-9]+@{1}[A-Za-z0-9]+\.{1}[A-Za-z]{2,}$">
+			<br><span style ="color: red; background-color:white" id="errmail"></span><br>
+			<label for="mdp">Mot de passe</label>
+			<input type="password" id="mdp" name="mdp" placeholder="**************" required pattern="^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[@?!=$+#%-]).{12,}$">
+			<br><span style ="color: red; background-color:white" id="errmdp"></span><br>
+			<label for="tel">telephone</label>
+			<input type="text" id="tel" name="tel" placeholder="0601020304" required pattern="^(?:(?:\+|00)33|0)\s*[1-9](?:[\s.-]?\d{2}){4}$">
+			<br><span style ="color: red; background-color:white" id="errtel"></span><br>
+			<label for="adresse">adresse</label>
+			<input type="text" id="adresse" name="adresse" placeholder="5 rue de paris 75001 Paris" required pattern="^\d{1,4}\s?(bis|ter)?\s+[A-Za-zàâäéèêëîïôöùûüç' -]+,?\s\d{5}\s[A-Za-zàâäéèêëîïôöùûüç' -]+$">
+			<br><span style ="color: red; background-color:white" id="erradresse"></span><br>
+			<input type="submit" value="s'inscrire" name="sub">
+		</form>
+	</body>
+</html>
